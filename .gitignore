@@ -1,0 +1,24 @@
+# JavaScript dependencies and build output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+
+# Java and Maven build output
+**/target/
+**/build/
+
+# Local environment and application settings
+.env
+.env.*
+!.env.example
+**/application-local.properties
+
+# Logs
+*.log
+logs/
+
+# IDE and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

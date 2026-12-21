@@ -1,0 +1,125 @@
+
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Wireless Headphones",
+      "price": 1499,
+      "category": "Electronics",
+      "image": "https://placehold.co/300x300?text=Headphones",
+      "description": "Premium wireless headphones"
+    },
+    {
+      "id": 2,
+      "name": "Smart Watch",
+      "price": 1999,
+      "category": "Electronics",
+      "image": "https://placehold.co/300x300?text=Smart+Watch",
+      "description": "Smart watch with fitness tracking"
+    },
+    {
+      "id": 3,
+      "name": "Running Shoes",
+      "price": 2499,
+      "category": "Fashion",
+      "image": "https://placehold.co/300x300?text=Shoes",
+      "description": "Comfortable running shoes"
+    },
+    {
+      "id": 4,
+      "name": "Laptop Bag",
+      "price": 899,
+      "category": "Accessories",
+      "image": "https://placehold.co/300x300?text=Bag",
+      "description": "Premium laptop bag"
+    },
+    {
+      "id": 5,
+      "name": "Bluetooth Speaker",
+      "price": 1299,
+      "category": "Electronics",
+      "image": "https://placehold.co/300x300?text=Speaker",
+      "description": "Portable Bluetooth speaker"
+    },
+    {
+      "id": 6,
+      "name": "Keyboard",
+      "price": 799,
+      "category": "Electronics",
+      "image": "https://placehold.co/300x300?text=Keyboard",
+      "description": "Wireless keyboard"
+    },
+    {
+      "id": 7,
+      "name": "Mouse",
+      "price": 499,
+      "category": "Electronics",
+      "image": "https://placehold.co/300x300?text=Mouse",
+      "description": "Wireless optical mouse"
+    },
+    {
+      "id": 8,
+      "name": "T-Shirt",
+      "price": 599,
+      "category": "Fashion",
+      "image": "https://placehold.co/300x300?text=T-Shirt",
+      "description": "Casual cotton T-shirt"
+    },
+    {
+      "id": 9,
+      "name": "Backpack",
+      "price": 1199,
+      "category": "Accessories",
+      "image": "https://placehold.co/300x300?text=Backpack",
+      "description": "Daily use backpack"
+    },
+    {
+      "id": 10,
+      "name": "Sunglasses",
+      "price": 699,
+      "category": "Fashion",
+      "image": "https://placehold.co/300x300?text=Sunglasses",
+      "description": "Stylish sunglasses"
+    },
+    {
+      "id": 11,
+      "name": "Power Bank",
+      "price": 999,
+      "category": "Electronics",
+      "image": "https://placehold.co/300x300?text=Power+Bank",
+      "description": "10000mAh power bank"
+    },
+    {
+      "id": 12,
+      "name": "Water Bottle",
+      "price": 399,
+      "category": "Accessories",
+      "image": "https://placehold.co/300x300?text=Bottle",
+      "description": "Reusable water bottle"
+    },
+    {
+      "id": 13,
+      "name": "Gaming Mouse",
+      "price": 899,
+      "category": "Electronics",
+      "image": "https://placehold.co/300x300?text=Gaming+Mouse",
+      "description": "RGB gaming mouse"
+    },
+    {
+      "id": 14,
+      "name": "Wallet",
+      "price": 499,
+      "category": "Fashion",
+      "image": "https://placehold.co/300x300?text=Wallet",
+      "description": "Premium wallet"
+    },
+    {
+      "id": 15,
+      "name": "USB Cable",
+      "price": 199,
+      "category": "Accessories",
+      "image": "https://placehold.co/300x300?text=USB+Cable",
+      "description": "Fast charging USB cable"
+    }
+  ]
+}
