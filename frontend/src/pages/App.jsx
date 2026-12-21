@@ -11,6 +11,7 @@ import Login from "./Login.jsx";
 import Register from "./Register.jsx";
 import Home from "./Home.jsx";
 import Products from "./Products.jsx";
+import Cart from "./Cart.jsx";
 
 function App() {
   return (
@@ -40,6 +41,12 @@ function App() {
         <Route
           path="/products"
           element={<Products />}
+        />
+
+        {/* Cart Page */}
+        <Route
+          path="/cart"
+          element={<Cart />}
         />
 
         {/* Unknown URL */}

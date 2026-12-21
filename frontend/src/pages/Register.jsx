@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { registerUser } from "../services/authService.js";
 import "./Login.css";
 
 function Register() {
@@ -27,42 +28,14 @@ function Register() {
 
     try {
       setLoading(true);
-
-      const check = await fetch(
-        `http://localhost:3001/users?email=${encodeURIComponent(email.trim())}`
-      );
-
-      if (!check.ok) throw new Error("Server error");
-
-      const existingUsers = await check.json();
-
-      if (existingUsers.length > 0) {
-        alert("Email already registered!");
-        return;
-      }
-
-      const response = await fetch("http://localhost:3001/users", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          password,
-          role: "USER"
-        })
-      });
-
-      if (!response.ok) throw new Error("Registration failed");
+      await registerUser(name.trim(), email.trim(), password);
 
       alert("Registration Successful!");
 
       navigate("/home");
 
     } catch (error) {
-      console.error(error);
-      alert("Registration failed. Please try again.");
+      alert(error.message);
     } finally {
       setLoading(false);
     }

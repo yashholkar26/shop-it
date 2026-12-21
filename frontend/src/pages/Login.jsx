@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { loginUser } from "../services/authService.js";
 import "./Login.css";
 
 function Login() {
@@ -10,42 +11,19 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleLogin = async (e) => {
     e.preventDefault();
 
-    if (!email || !password) {
-      alert("Please enter email and password");
-      return;
-    }
-
     try {
+      setError("");
       setLoading(true);
-
-    const response = await fetch(
-  `http://localhost:3001/users?email=${encodeURIComponent(email.trim())}`
-);
-
-      if (!response.ok) {
-        throw new Error("Server connection failed");
-      }
-
-      const users = await response.json();
-
-      const user = users.find(
-        (u) => u.password === password
-      );
-
-      if (user) {
-        alert(`Welcome ${user.name}!`);
-        navigate("/home");
-      } else {
-        alert("Invalid Email or Password!");
-      }
+      await loginUser(email.trim(), password);
+      navigate("/home");
 
     } catch (error) {
-      console.error("Login Error:", error);
-      alert("Unable to connect to server. Please try again.");
+      setError(error.message);
     } finally {
       setLoading(false);
     }
@@ -54,84 +32,111 @@ function Login() {
   return (
     <div className="login-container">
 
-      <div className="login-card">
+      <div className="login-card login-split">
+        <section className="login-visual" aria-label="ShopIT introduction">
+          <Link to="/home" className="login-brand">
+            Shop<span>IT.</span>
+          </Link>
 
-        <div className="logo">
-          <span>Shop IT..</span>
-        </div>
+          <div className="login-visual-content">
+            <span className="login-tag">WELCOME BACK</span>
+            <h1>Great finds are waiting for you.</h1>
+            <p>Sign in to continue shopping and manage your favourites.</p>
+          </div>
 
-        <h2>Welcome Back!</h2>
+          <div className="login-badge">
+            <span>🛍️</span>
+            <div>
+              <strong>Easy & secure shopping</strong>
+              <small>Discover something new every day</small>
+            </div>
+          </div>
+        </section>
 
-        <p className="subtitle">
-          Login to continue shopping with us.
-        </p>
+        <section className="login-form-panel">
+          <div className="logo">
+            <span>Shop IT.</span>
+          </div>
 
-        <form onSubmit={handleLogin}>
+          <h2>Welcome Back</h2>
+          <p className="subtitle">Login to continue to your account.</p>
 
-          <label>Email Address</label>
+          <form onSubmit={handleLogin}>
+            {error && (
+              <div className="login-error" role="alert">
+                {error}
+              </div>
+            )}
 
-          <input
-            type="email"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-
-          <label>Password</label>
-
-          <div className="password-box">
-
+            <label htmlFor="email">Email Address</label>
             <input
-              type={showPassword ? "text" : "password"}
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setError("");
+              }}
+              autoComplete="email"
               required
             />
 
-            <span
-              onClick={() => setShowPassword(!showPassword)}
+            <label htmlFor="password">Password</label>
+            <div className="password-box">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError("");
+                }}
+                autoComplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+
+            <div className="login-options">
+              <label className="remember">
+                <input type="checkbox" />
+                Remember me
+              </label>
+              <a href="#forgot">Forgot Password?</a>
+            </div>
+
+            <button
+              type="submit"
+              className="login-btn"
+              disabled={loading}
             >
-              {showPassword ? "Hide" : "Show"}
-            </span>
+              {loading ? "Signing in..." : "Login"}
+            </button>
+          </form>
 
+          <div className="divider">
+            <span>OR</span>
           </div>
 
-          <div className="login-options">
-
-            <label className="remember">
-              <input type="checkbox" />
-              Remember me
-            </label>
-
-            <a href="#forgot">Forgot Password?</a>
-
-          </div>
-
-          <button
-            type="submit"
-            className="login-btn"
-            disabled={loading}
-          >
-            {loading ? "Logging in..." : "Login"}
+          <button className="google-btn" type="button">
+            <span className="google-icon">G</span>
+            Continue with Google
           </button>
 
-        </form>
-
-        <div className="divider">
-          <span>OR</span>
-        </div>
-
-        <button className="google-btn" type="button">
-          G &nbsp; Continue with Google
-        </button>
-
-        <p className="signup-text">
-          Don't have an account?
-          <Link to="/register"> Sign Up</Link>
-        </p>
-
+          <p className="signup-text">
+            Don't have an account?
+            <Link to="/register"> Sign up</Link>
+          </p>
+        </section>
       </div>
 
     </div>

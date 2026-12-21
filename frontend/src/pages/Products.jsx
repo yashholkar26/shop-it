@@ -1,13 +1,14 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext.jsx";
 import "./Products.css";
 
 function Products() {
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [cart, setCart] = useState([]);
+  const { cartCount, addToCart } = useCart();
 
   const products = [
     {
@@ -91,11 +92,6 @@ function Products() {
     return matchSearch && matchCategory;
   });
 
-  const addToCart = (product) => {
-    setCart((previousCart) => [...previousCart, product]);
-    alert(product.name + " added to cart!");
-  };
-
   return (
     <div className="products-page">
 
@@ -112,9 +108,9 @@ function Products() {
           <Link to="/">Logout</Link>
         </div>
 
-        <div className="cart-button">
-          🛒 Cart <span>{cart.length}</span>
-        </div>
+        <Link to="/cart" className="cart-button">
+          🛒 Cart <span>{cartCount}</span>
+        </Link>
 
       </nav>
 
@@ -193,7 +189,10 @@ function Products() {
 
                   <button
                     className="add-cart-btn"
-                    onClick={() => addToCart(product)}
+                    onClick={() => {
+                      addToCart(product);
+                      alert(product.name + " added to cart!");
+                    }}
                   >
                     + Add to Cart
                   </button>
